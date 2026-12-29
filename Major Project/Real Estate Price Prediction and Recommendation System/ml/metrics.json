@@ -1,0 +1,20 @@
+{
+  "best_model": "Gradient Boosting",
+  "best_r2": 0.9905,
+  "best_mae": 14677.59,
+  "benchmark": {
+    "Ridge Regression": {
+      "r2": 0.959,
+      "mae": 30132.9
+    },
+    "Random Forest": {
+      "r2": 0.9852,
+      "mae": 18264.43
+    },
+    "Gradient Boosting": {
+      "r2": 0.9905,
+      "mae": 14677.59
+    }
+  },
+  "catalog_size": 120
+}

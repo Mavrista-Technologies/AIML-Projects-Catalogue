@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>EduAnalytics Pro — AI Student Performance Platform</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">EA</div><div><h1>EduAnalytics Pro</h1><p>Dual-Model Student Score Regression, At-Risk Classification & Intervention System</p></div></div><a class="btn-ghost" href="/api/export">Export CSV</a></header>
+  <main class="grid">
+    <section class="card">
+      <h2>Evaluate Student Profile</h2>
+      <form id="eForm" class="fgrid">
+        <label>Student Name<input name="student_name" value="Riya Sharma" required/></label>
+        <label>Roll No<input name="roll_no" value="AI26-14" required/></label>
+        <label>Study Hours/Day<input name="study_hours" type="number" step="0.5" value="4.0"/></label>
+        <label>Attendance (%)<input name="attendance_pct" type="number" value="82"/></label>
+        <label>Previous Score (%)<input name="previous_score" type="number" value="72"/></label>
+        <label>Sleep Hours/Day<input name="sleep_hours" type="number" step="0.5" value="6.8"/></label>
+        <label>Assignments (%)<input name="assignments_pct" type="number" value="78"/></label>
+        <label>Practice Papers<input name="practice_papers" type="number" value="4"/></label>
+        <label>Distraction Hrs/Day<input name="internet_distraction_hrs" type="number" step="0.5" value="2.5"/></label>
+        <label>LMS Logins/Week<input name="lms_logins_week" type="number" value="10"/></label>
+        <button class="btn-primary span2" type="submit">Run Analytics & Generate Plan</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Prediction & Intervention Plan</h2>
+      <div id="empty" class="muted">Submit a student profile to generate predicted score, risk tier, and study plan.</div>
+      <div id="out" hidden>
+        <div class="vrow"><span id="rBadge" class="badge">—</span><strong id="rScore" style="font-size:2rem;">0</strong></div>
+        <p class="muted" id="rSub"></p>
+        <h4 style="margin-top:14px;">Personalized Action Plan</h4>
+        <ul id="rPlan" class="plist"></ul>
+      </div>
+    </section>
+  </main>
+  <section class="wrap">
+    <div class="card"><h2>Model Benchmarks (Score R² & At-Risk Accuracy: {{ (metrics.risk_accuracy*100)|round(1) }}%)</h2><div class="bgrid"><table><thead><tr><th>Regressor</th><th>R²</th><th>MAE</th></tr></thead><tbody>{% for n, s in metrics.benchmark.items() %}<tr class="{% if n==metrics.best_regressor %}best{% endif %}"><td>{{ n }}</td><td>{{ (s.r2*100)|round(2) }}%</td><td>{{ s.mae }}</td></tr>{% endfor %}</tbody></table><img class="plot" src="/plots/benchmark.png"/></div></div>
+    <div class="card"><h2>Cohort Evaluation History (SQLite)</h2><table><thead><tr><th>Roll No</th><th>Student</th><th>Score</th><th>Risk</th><th>Date</th></tr></thead><tbody id="hBody"></tbody></table></div>
+  </section>
+  <script>
+    async function loadH() {
+      const rows = await fetch("/api/history").then(r => r.json());
+      hBody.innerHTML = rows.length ? rows.map(r => `<tr><td>${r.roll_no}</td><td>${r.student_name}</td><td>${r.predicted_score}</td><td><span class="badge ${r.risk_tier}">${r.risk_tier}</span></td><td>${r.created_at}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">No evaluations yet.</td></tr>`;
+    }
+    eForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const body = {}; new FormData(eForm).forEach((v, k) => body[k] = (k === "student_name" || k === "roll_no") ? v : parseFloat(v));
+      const d = await fetch("/api/evaluate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
+      empty.hidden = true; out.hidden = false;
+      rBadge.textContent = `${d.risk_tier} Risk`; rBadge.className = `badge ${d.risk_tier}`;
+      rScore.textContent = `${d.predicted_score}%`; rSub.textContent = `${d.student_name} (${d.roll_no}) • Model: ${d.regressor}`;
+      rPlan.innerHTML = d.plan.map(t => `<li>${t}</li>`).join("");
+      loadH();
+    };
+    loadH();
+  </script>
+</body></html>

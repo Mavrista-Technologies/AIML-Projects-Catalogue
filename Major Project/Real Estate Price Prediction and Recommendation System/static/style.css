@@ -1,0 +1,18 @@
+:root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--accent:#3b82f6;--border:#334155}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.topbar,.grid,.wrap{max-width:1220px;margin:0 auto;padding:18px 20px}.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-weight:800}.brand p{font-size:0.84rem;color:var(--muted)}
+.pill{background:var(--card);border:1px solid var(--border);padding:8px 14px;border-radius:999px;font-size:0.84rem}.pill strong{color:#34d399}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}label{display:flex;flex-direction:column;gap:5px;font-size:0.82rem;color:var(--muted)}
+input,select{background:#0f172a;border:1px solid var(--border);color:var(--ink);padding:9px;border-radius:10px}.span2{grid-column:span 2}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:11px;border-radius:10px;font-weight:600;cursor:pointer}
+.valbox{margin-top:14px;padding:12px;border-radius:10px;background:rgba(59,130,246,0.18);border:1px solid var(--accent);font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:10px}th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--muted)}tr.best{background:rgba(16,185,129,0.12);font-weight:600}
+.plot{width:100%;background:#fff;padding:6px;border-radius:10px;margin-top:10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+.rcard{background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.rtop,.rprice{display:flex;justify-content:space-between;align-items:center;font-size:0.84rem}.tag{padding:3px 9px;border-radius:999px;font-size:0.75rem;font-weight:700}
+.tag.Great-Deal{background:rgba(16,185,129,0.2);color:#6ee7b7}.tag.Fair-Price{background:rgba(59,130,246,0.2);color:#93c5fd}.tag.Above-Fair-Value{background:rgba(245,158,11,0.2);color:#fcd34d}
+.muted{color:var(--muted);font-size:0.84rem}
+@media(max-width:900px){.grid,.fgrid{grid-template-columns:1fr}.span2{grid-column:span 1}}

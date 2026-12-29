@@ -1,0 +1,6 @@
+{
+  "model_name": "Random Forest Regressor",
+  "r2_score": 0.8182,
+  "mae": 2.63,
+  "samples": 1000
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>HomeValue Lite — House Price Prediction</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">🏠</div><div><h1>HomeValue Lite</h1><p>House Price Prediction (Random Forest Regressor)</p></div></div><div class="pill">R²: <strong>{{ (metrics.r2_score*100)|round(1) }}%</strong> • MAE: <strong>${{ "{:,.0f}".format(metrics.mae_usd) }}</strong></div></header>
+  <main class="grid">
+    <section class="card">
+      <h2>Property Specifications</h2>
+      <form id="pForm" class="fgrid">
+        <label>Area (sq. ft.)<input name="area_sqft" type="number" value="1850" min="400" max="6000" required/></label>
+        <label>Bedrooms<input name="bedrooms" type="number" value="3" min="1" max="8" required/></label>
+        <label>Bathrooms<input name="bathrooms" type="number" value="2" min="1" max="6" required/></label>
+        <label>Floors<input name="floors" type="number" value="2" min="1" max="5" required/></label>
+        <label>Property Age (yrs)<input name="age_years" type="number" value="5" min="0" max="60" required/></label>
+        <label>Location Tier<select name="location_tier"><option value="1">1 — Suburb</option><option value="2" selected>2 — Midtown</option><option value="3">3 — Prime City</option></select></label>
+        <label>Parking Spots<input name="parking" type="number" value="1" min="0" max="4" required/></label>
+        <label>Metro Distance (km)<input name="metro_km" type="number" step="0.1" value="1.5" min="0.1" max="20" required/></label>
+        <button class="btn-primary span2" type="submit">Estimate Market Price</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Estimated Valuation</h2>
+      <div id="empty" class="muted">Enter property features and click <strong>Estimate Market Price</strong>.</div>
+      <div id="out" hidden>
+        <div class="price" id="pVal">$0</div>
+        <p class="muted" id="pRange"></p>
+        <div class="pps" id="pPps"></div>
+      </div>
+    </section>
+  </main>
+  <section class="wrap"><div class="card"><h2>Model Diagnostics</h2><div class="plots"><img src="/plots/actual_vs_pred.png"/><img src="/plots/feature_importance.png"/></div></div></section>
+  <script>
+    pForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const body = {}; new FormData(pForm).forEach((v, k) => body[k] = parseFloat(v));
+      const d = await fetch("/api/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
+      empty.hidden = true; out.hidden = false;
+      pVal.textContent = "$" + d.predicted_price.toLocaleString();
+      pRange.textContent = `Typical Range: $${d.range_low.toLocaleString()} – $${d.range_high.toLocaleString()}`;
+      pPps.textContent = `$${d.price_per_sqft} / sq.ft.`;
+    };
+  </script>
+</body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSense Pro — Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <div class="brand-center">
+      <div class="logo">M+</div>
+      <h1>MediSense Pro</h1>
+      <p>Multi-Disease Prediction & Clinical Analytics Platform</p>
+    </div>
+
+    <div class="tab-switch">
+      <button type="button" class="active" id="tabLogin">Sign In</button>
+      <button type="button" id="tabRegister">Create Account</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required value="admin@medisense.edu" />
+      <label>Password</label>
+      <input type="password" id="loginPass" required value="admin123" />
+      <button type="submit" class="btn-primary full">Sign In to Dashboard</button>
+      <p class="hint">Demo login: <code>admin@medisense.edu</code> / <code>admin123</code></p>
+    </form>
+
+    <form id="registerForm" hidden>
+      <label>Full Name</label>
+      <input type="text" id="regName" required placeholder="Dr. Jane Doe" />
+      <label>Email</label>
+      <input type="email" id="regEmail" required placeholder="jane@hospital.edu" />
+      <label>Password (min 6 chars)</label>
+      <input type="password" id="regPass" required minlength="6" />
+      <button type="submit" class="btn-primary full">Create Clinician Account</button>
+    </form>
+
+    <p class="error-box" id="authError" hidden></p>
+  </div>
+
+  <script>
+    const tabLogin = document.getElementById("tabLogin");
+    const tabReg = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const regForm = document.getElementById("registerForm");
+    const errBox = document.getElementById("authError");
+
+    tabLogin.onclick = () => {
+      tabLogin.classList.add("active"); tabReg.classList.remove("active");
+      loginForm.hidden = false; regForm.hidden = true; errBox.hidden = true;
+    };
+    tabReg.onclick = () => {
+      tabReg.classList.add("active"); tabLogin.classList.remove("active");
+      regForm.hidden = false; loginForm.hidden = true; errBox.hidden = true;
+    };
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault(); errBox.hidden = true;
+      const res = await fetch("/api/auth/login", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: loginEmail.value, password: loginPass.value})
+      });
+      const data = await res.json();
+      if (!res.ok) { errBox.textContent = data.error; errBox.hidden = false; return; }
+      window.location.href = "/";
+    };
+
+    regForm.onsubmit = async (e) => {
+      e.preventDefault(); errBox.hidden = true;
+      const res = await fetch("/api/auth/register", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name: regName.value, email: regEmail.value, password: regPass.value})
+      });
+      const data = await res.json();
+      if (!res.ok) { errBox.textContent = data.error; errBox.hidden = false; return; }
+      window.location.href = "/";
+    };
+  </script>
+</body>
+</html>

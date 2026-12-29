@@ -1,0 +1,6 @@
+{
+  "model_name": "TF-IDF + Logistic Regression",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "samples": 1080
+}

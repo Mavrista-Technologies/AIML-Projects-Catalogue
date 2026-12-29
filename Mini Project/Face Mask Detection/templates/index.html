@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaskVision Lite — Face Mask Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◉</div>
+      <div><h1>MaskVision Lite</h1><p>OpenCV Face Mask Detection (Image Upload + Live Webcam)</p></div>
+    </div>
+    <div class="pill">Engine: <strong>OpenCV Haar + HSV Mask Classifier</strong></div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Input Source</h2>
+      <div class="tabs">
+        <button class="tab active" id="tabUpload">Upload Image</button>
+        <button class="tab" id="tabCam">Live Webcam</button>
+      </div>
+
+      <div id="uploadPane">
+        <input type="file" id="imgInput" accept="image/*" />
+        <button class="btn-primary" id="detectBtn">Detect Masks</button>
+      </div>
+
+      <div id="camPane" hidden>
+        <video id="video" autoplay playsinline width="100%"></video>
+        <canvas id="canvas" hidden></canvas>
+        <div class="cam-btns">
+          <button class="btn-primary" id="startCamBtn">Start Camera</button>
+          <button class="btn-ghost" id="snapBtn">Capture & Detect</button>
+          <button class="btn-ghost" id="stopCamBtn">Stop</button>
+        </div>
+      </div>
+      <p class="err" id="errBox" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Detection Output</h2>
+      <div class="kpis">
+        <div class="kpi"><span>Total Faces</span><strong id="kTotal">0</strong></div>
+        <div class="kpi ok"><span>Mask On</span><strong id="kMask">0</strong></div>
+        <div class="kpi bad"><span>No Mask</span><strong id="kNoMask">0</strong></div>
+      </div>
+      <div class="preview">
+        <p id="emptyMsg" class="muted">Upload a photo or capture a webcam frame to run detection.</p>
+        <img id="resultImg" hidden alt="Annotated result" />
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

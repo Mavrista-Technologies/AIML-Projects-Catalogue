@@ -1,0 +1,80 @@
+{
+  "diabetes": {
+    "title": "Type 2 Diabetes Risk",
+    "best_model": "Logistic Regression",
+    "best_roc_auc": 0.9245,
+    "best_accuracy": 0.9091,
+    "best_f1": 0.9467,
+    "samples": 900,
+    "positive_rate": 0.837,
+    "benchmark": {
+      "Logistic Regression": {
+        "accuracy": 0.9091,
+        "f1": 0.9467,
+        "roc_auc": 0.9245
+      },
+      "Random Forest": {
+        "accuracy": 0.8838,
+        "f1": 0.9329,
+        "roc_auc": 0.9202
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.8889,
+        "f1": 0.9345,
+        "roc_auc": 0.9087
+      }
+    }
+  },
+  "heart": {
+    "title": "Heart Disease Risk",
+    "best_model": "Logistic Regression",
+    "best_roc_auc": 0.9543,
+    "best_accuracy": 0.8838,
+    "best_f1": 0.9053,
+    "samples": 900,
+    "positive_rate": 0.608,
+    "benchmark": {
+      "Logistic Regression": {
+        "accuracy": 0.8838,
+        "f1": 0.9053,
+        "roc_auc": 0.9543
+      },
+      "Random Forest": {
+        "accuracy": 0.8182,
+        "f1": 0.8571,
+        "roc_auc": 0.9061
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.8131,
+        "f1": 0.8477,
+        "roc_auc": 0.9044
+      }
+    }
+  },
+  "kidney": {
+    "title": "Chronic Kidney Disease (CKD)",
+    "best_model": "Logistic Regression",
+    "best_roc_auc": 0.9814,
+    "best_accuracy": 0.9141,
+    "best_f1": 0.9439,
+    "samples": 900,
+    "positive_rate": 0.751,
+    "benchmark": {
+      "Logistic Regression": {
+        "accuracy": 0.9141,
+        "f1": 0.9439,
+        "roc_auc": 0.9814
+      },
+      "Random Forest": {
+        "accuracy": 0.904,
+        "f1": 0.9389,
+        "roc_auc": 0.9475
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.9141,
+        "f1": 0.9443,
+        "roc_auc": 0.9729
+      }
+    }
+  }
+}

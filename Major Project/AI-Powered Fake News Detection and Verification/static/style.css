@@ -1,0 +1,17 @@
+:root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--accent:#f97316;--border:#334155}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.topbar,.grid,.wrap{max-width:1200px;margin:0 auto;padding:18px 20px}.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-weight:800}.brand p{font-size:0.84rem;color:var(--muted)}
+.pill{background:var(--card);border:1px solid var(--border);padding:8px 14px;border-radius:999px;font-size:0.84rem}.pill strong{color:#34d399}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.chips{display:flex;gap:8px;margin:10px 0}.chip{background:#0f172a;color:#e2e8f0;border:1px solid var(--border);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:0.82rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}input,textarea{width:100%;background:#0f172a;border:1px solid var(--border);color:var(--ink);padding:10px;border-radius:10px;font-family:inherit}textarea{margin-bottom:10px}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer}
+.err{color:#fda4af;margin-top:8px}.muted{color:var(--muted);padding:30px 0;text-align:center}
+.vrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.badge{padding:6px 12px;border-radius:999px;font-weight:700;background:#334155}
+.badge.Credible{background:rgba(16,185,129,0.2);color:#6ee7b7}.badge.Clickbait-Biased{background:rgba(245,158,11,0.2);color:#fcd34d}.badge.Misinformation{background:rgba(244,63,94,0.22);color:#fda4af}
+.dist{margin:10px 0;display:flex;flex-direction:column;gap:6px}.drow{display:grid;grid-template-columns:130px 1fr 48px;gap:8px;align-items:center;font-size:0.84rem}.dbg{height:8px;background:#0f172a;border-radius:999px;overflow:hidden}.dfg{height:100%;background:var(--accent)}
+.clist{padding-left:18px;font-size:0.86rem;line-height:1.55;margin-top:6px;color:#cbd5e1}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.bgrid img{width:100%;background:#fff;padding:6px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:8px}th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--muted)}tr.best{background:rgba(16,185,129,0.12);font-weight:600}
+@media(max-width:900px){.grid,.bgrid,.row2{grid-template-columns:1fr}}

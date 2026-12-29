@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediSense Pro — Multi-Disease Prediction Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="logo">M+</div>
+      <div>
+        <h2>MediSense Pro</h2>
+        <small>Capstone Edition</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="overview">Overview</button>
+      <button class="nav-btn" data-view="screen">Disease Screening</button>
+      <button class="nav-btn" data-view="batch">Batch CSV Screening</button>
+      <button class="nav-btn" data-view="benchmarks">Model Benchmarks</button>
+      <button class="nav-btn" data-view="history">Patient History</button>
+    </nav>
+
+    <div class="side-footer">
+      <div class="user-chip">
+        <strong>{{ user_name }}</strong>
+        <span>{{ user_role }}</span>
+      </div>
+      <button class="btn-ghost full" id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1 id="pageTitle">Clinical Overview</h1>
+        <p class="muted">Multi-model ML screening for Diabetes, Heart Disease, and Chronic Kidney Disease.</p>
+      </div>
+      <button class="btn-ghost" onclick="window.print()">Print Report</button>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="kpi-grid">
+        <div class="kpi"><span>Total Screenings</span><strong id="kpiTotal">0</strong></div>
+        <div class="kpi"><span>High-Risk Cases</span><strong id="kpiHigh" class="danger-ink">0</strong></div>
+        <div class="kpi"><span>Active Modules</span><strong>3</strong></div>
+        <div class="kpi"><span>Avg Best ROC-AUC</span><strong>{{ (((metrics.diabetes.best_roc_auc + metrics.heart.best_roc_auc + metrics.kidney.best_roc_auc) / 3) * 100) | round(1) }}%</strong></div>
+      </div>
+
+      <div class="module-grid">
+        {% for key, m in metrics.items() %}
+        <div class="card module-card">
+          <div class="badge">{{ m.best_model }}</div>
+          <h3>{{ m.title }}</h3>
+          <p class="muted">{{ schemas[key].description }}</p>
+          <div class="mini-metrics">
+            <span>ROC-AUC: <strong>{{ (m.best_roc_auc * 100) | round(1) }}%</strong></span>
+            <span>Accuracy: <strong>{{ (m.best_accuracy * 100) | round(1) }}%</strong></span>
+          </div>
+          <button class="btn-primary" onclick="openScreening('{{ key }}')">Start Screening</button>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Overall Benchmark Summary (ROC-AUC Comparison)</h3>
+        <img class="full-plot" src="/plots/benchmark_summary.png" alt="Benchmark summary" />
+      </div>
+    </section>
+
+    <!-- SCREENING -->
+    <section class="view" id="view-screen">
+      <div class="card">
+        <div class="module-tabs">
+          {% for key, s in schemas.items() %}
+          <button type="button" class="m-tab {% if loop.first %}active{% endif %}" data-disease="{{ key }}">{{ s.title }}</button>
+          {% endfor %}
+        </div>
+
+        <div class="screen-grid">
+          <form id="screenForm">
+            <label class="field-label">Patient Name / ID
+              <input type="text" id="patientName" placeholder="e.g. John Carter (ID-104)" value="Demo Patient" />
+            </label>
+            <div class="fields-grid" id="dynamicFields"></div>
+            <button type="submit" class="btn-primary" style="margin-top:14px;">Run Risk Prediction</button>
+            <p class="error-box" id="screenError" hidden></p>
+          </form>
+
+          <div class="result-panel" id="screenResult">
+            <div class="empty-msg">Fill clinical measurements and click <strong>Run Risk Prediction</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATCH -->
+    <section class="view" id="view-batch">
+      <div class="card">
+        <h3>Batch Patient CSV Screening</h3>
+        <p class="muted">Upload a CSV file matching the module feature columns (up to 100 rows per batch). Sample files are included inside the <code>data/</code> folder.</p>
+        <div class="batch-controls">
+          <select id="batchDisease">
+            {% for key, s in schemas.items() %}
+            <option value="{{ key }}">{{ s.title }}</option>
+            {% endfor %}
+          </select>
+          <input type="file" id="batchFile" accept=".csv" />
+          <button type="button" class="btn-primary" id="runBatchBtn">Score CSV</button>
+        </div>
+        <p class="error-box" id="batchError" hidden></p>
+        <div id="batchOutput" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section class="view" id="view-benchmarks">
+      <div class="bench-grid">
+        {% for key, m in metrics.items() %}
+        <div class="card">
+          <h3>{{ m.title }} — Model Comparison</h3>
+          <p class="muted">Selected Best: <strong>{{ m.best_model }}</strong> (ROC-AUC {{ (m.best_roc_auc * 100) | round(2) }}%)</p>
+          <table>
+            <thead><tr><th>Algorithm</th><th>Accuracy</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+            <tbody>
+              {% for algo, sc in m.benchmark.items() %}
+              <tr class="{% if algo == m.best_model %}best-row{% endif %}">
+                <td>{{ algo }}</td>
+                <td>{{ (sc.accuracy * 100) | round(2) }}%</td>
+                <td>{{ (sc.f1 * 100) | round(2) }}%</td>
+                <td>{{ (sc.roc_auc * 100) | round(2) }}%</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <img class="full-plot" src="/plots/{{ key }}_roc.png" alt="{{ m.title }} ROC" style="margin-top:12px;" />
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="view" id="view-history">
+      <div class="card">
+        <div class="card-head">
+          <h3>Recent Patient Assessments (SQLite)</h3>
+          <a class="btn-ghost" href="/api/history/export">Export CSV</a>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Patient</th><th>Module</th><th>Risk %</th><th>Level</th><th>Date</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.SCHEMAS = {{ schemas | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

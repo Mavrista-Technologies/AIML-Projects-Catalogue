@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>TalentFit Lite — Resume Screening System</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">TF</div><div><h1>TalentFit Lite</h1><p>Resume Screening System (TF-IDF + Skill Gap Analysis)</p></div></div><button class="btn-chip" id="demoBtn">Load Demo Data</button></header>
+  <main class="grid">
+    <section class="card"><h2>Job Description</h2><textarea id="jd" rows="9" placeholder="Paste target job description..."></textarea></section>
+    <section class="card"><h2>Candidate Resume</h2><textarea id="res" rows="9" placeholder="Paste candidate resume text..."></textarea></section>
+  </main>
+  <div class="center"><button class="btn-primary" id="runBtn">Analyze Resume Match</button><p class="err" id="err" hidden></p></div>
+  <section class="wrap"><div class="card" id="out" hidden>
+    <div class="vrow"><div><h2 id="vTitle">Match Score</h2><p class="muted" id="vSub"></p></div><div class="score" id="vScore">0%</div></div>
+    <div class="cols"><div><h4>Matched Skills</h4><div id="mSkills" class="tags"></div></div><div><h4>Missing Skills</h4><div id="xSkills" class="tags"></div></div></div>
+  </div></section>
+  <script>
+    demoBtn.onclick = () => {
+      jd.value = "We are hiring a Machine Learning Engineer with strong Python, SQL, scikit-learn, Flask, Docker, and NLP experience. Knowledge of REST API and Git is required.";
+      res.value = "B.Tech AIML graduate skilled in Python, Machine Learning, NLP, scikit-learn, Flask, SQL, NumPy, Pandas, and Git. Built end-to-end REST API projects.";
+    };
+    runBtn.onclick = async () => {
+      err.hidden = true;
+      const r = await fetch("/api/screen", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job_description: jd.value, resume: res.value }) });
+      const d = await r.json();
+      if (!r.ok) { err.textContent = d.error; err.hidden = false; return; }
+      out.hidden = false;
+      vTitle.textContent = d.verdict;
+      vSub.textContent = `Text Similarity: ${d.text_similarity}% • Required Skill Coverage: ${d.skill_coverage}%`;
+      vScore.textContent = `${d.overall_score}%`;
+      mSkills.innerHTML = d.matched_skills.length ? d.matched_skills.map(s => `<span class="tag ok">${s}</span>`).join("") : `<span class="muted">None</span>`;
+      xSkills.innerHTML = d.missing_skills.length ? d.missing_skills.map(s => `<span class="tag miss">${s}</span>`).join("") : `<span class="tag ok">No skill gaps!</span>`;
+    };
+  </script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendAI Pro — Real-Time Face Recognition & Attendance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FR</div>
+      <div><h1>AttendAI Pro</h1><p>Real-Time Face Recognition & Smart Attendance System (OpenCV LBPH + SQLite)</p></div>
+    </div>
+    <div class="stats">
+      <span>Students: <strong id="kStu">0</strong></span>
+      <span>Present Today: <strong id="kPres">0</strong></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" id="tabAttend">Mark Attendance</button>
+        <button class="tab" id="tabReg">Register Student</button>
+      </div>
+      <video id="video" autoplay playsinline width="100%"></video>
+      <canvas id="canvas" hidden></canvas>
+      <div class="btn-row">
+        <button class="btn-ghost" id="startCam">Start Webcam</button>
+        <button class="btn-ghost" id="stopCam">Stop</button>
+      </div>
+
+      <div id="attendPane" style="margin-top:14px;">
+        <button class="btn-primary full" id="markBtn">Recognize & Mark Attendance</button>
+        <div id="recResult" class="result-box"></div>
+      </div>
+
+      <div id="regPane" hidden style="margin-top:14px;">
+        <div class="row2">
+          <input id="regRoll" placeholder="Roll No (e.g. AI2026-01)" />
+          <input id="regDept" placeholder="Department" value="AIML" />
+        </div>
+        <input id="regName" placeholder="Full Name" style="margin-bottom:10px;width:100%;" />
+        <button class="btn-primary full" id="regBtn">Capture 5 Frames & Register Face</button>
+        <p id="regStatus" class="muted" style="margin-top:8px;"></p>
+      </div>
+      <p class="err" id="errBox" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="head-row">
+        <h2>Attendance Log (SQLite)</h2>
+        <a class="btn-ghost" href="/api/attendance/export">Export CSV</a>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th>Time</th><th>Roll No</th><th>Name</th><th>Conf</th></tr></thead>
+        <tbody id="attBody"></tbody>
+      </table>
+      <h2 style="margin-top:20px;">Registered Students</h2>
+      <table>
+        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Samples</th></tr></thead>
+        <tbody id="stuBody"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

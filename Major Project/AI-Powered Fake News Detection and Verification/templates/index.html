@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>VeriNews Pro — AI Verification Platform</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">VP</div><div><h1>VeriNews Pro</h1><p>AI-Powered Fake News Detection & Source Verification Suite</p></div></div><div class="pill">Best: <strong>{{ metrics.best_model }}</strong> • F1: <strong>{{ (metrics.best_macro_f1*100)|round(1) }}%</strong></div></header>
+  <main class="grid">
+    <section class="card">
+      <h2>Article Verification Desk</h2>
+      <div class="chips"><button class="chip" id="pCred">Credible</button><button class="chip" id="pClick">Clickbait</button><button class="chip" id="pFake">Misinformation</button></div>
+      <div class="row2"><input id="headline" placeholder="Headline"/><input id="source" placeholder="Source domain (e.g. reuters.com)"/></div>
+      <textarea id="body" rows="6" placeholder="Paste full article excerpt..."></textarea>
+      <button class="btn-primary" id="vBtn">Run Verification</button><p id="err" class="err" hidden></p>
+    </section>
+    <section class="card">
+      <h2>Credibility Report</h2>
+      <div id="empty" class="muted">Run a verification check to see credibility score and checklist.</div>
+      <div id="out" hidden>
+        <div class="vrow"><span id="vBadge" class="badge">—</span><strong id="vScore">0/100</strong></div>
+        <div id="vDist" class="dist"></div>
+        <h4>Verification Checklist</h4><ul id="vChecks" class="clist"></ul>
+      </div>
+    </section>
+  </main>
+  <section class="wrap">
+    <div class="card"><h2>Model Benchmark & Confusion Matrix</h2><div class="bgrid"><table><thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th></tr></thead><tbody>{% for n, s in metrics.benchmark.items() %}<tr class="{% if n==metrics.best_model %}best{% endif %}"><td>{{ n }}</td><td>{{ (s.accuracy*100)|round(2) }}%</td><td>{{ (s.macro_f1*100)|round(2) }}%</td></tr>{% endfor %}</tbody></table><img src="/plots/confusion_matrix.png" alt="CM"/></div></div>
+    <div class="card"><h2>Verification History (SQLite)</h2><table><thead><tr><th>ID</th><th>Headline</th><th>Source</th><th>Verdict</th><th>Score</th><th>Time</th></tr></thead><tbody id="hBody"></tbody></table></div>
+  </section>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

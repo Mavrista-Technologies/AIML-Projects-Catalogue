@@ -1,0 +1,26 @@
+{
+  "best_model": "Deep MLP Neural Net",
+  "best_accuracy": 1.0,
+  "best_macro_f1": 1.0,
+  "total_samples": 1400,
+  "classes": [
+    "Safe",
+    "Spam",
+    "Phishing",
+    "Malware/BEC"
+  ],
+  "benchmark": {
+    "Multinomial Naive Bayes": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "Logistic Regression": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "Deep MLP Neural Net": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  }
+}

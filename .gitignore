@@ -1,0 +1,22 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Local SQLite databases (recreated automatically on run)
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime face enrollment images
+Major Project/Real-Time Face Recognition & Attendance System/data/faces/
+Major Project/Real-Time Face Recognition & Attendance System/data/lbph_model.yml

@@ -1,0 +1,16 @@
+{
+  "best_model": "Logistic Regression",
+  "best_accuracy": 1.0,
+  "best_macro_f1": 1.0,
+  "benchmark": {
+    "Multinomial Naive Bayes": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "Logistic Regression": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  },
+  "samples": 1080
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailGuard Lite — Email Spam Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">✉</div>
+      <div><h1>MailGuard Lite</h1><p>Email Spam Detection (TF-IDF + Naive Bayes)</p></div>
+    </div>
+    <div class="pill">Accuracy: <strong>{{ (metrics.accuracy * 100) | round(1) }}%</strong> • AUC: <strong>{{ (metrics.roc_auc * 100) | round(1) }}%</strong></div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Paste Email Subject & Body</h2>
+      <div class="presets">
+        <button type="button" class="btn-chip" data-sample="spam">Load Spam Example</button>
+        <button type="button" class="btn-chip" data-sample="ham">Load Safe Example</button>
+        <button type="button" class="btn-chip" data-sample="clear">Clear</button>
+      </div>
+      <textarea id="emailInput" rows="8" placeholder="Paste suspicious or normal email content here..."></textarea>
+      <button type="button" class="btn-primary" id="checkBtn">Check Email</button>
+      <p class="error" id="errBox" hidden></p>
+    </section>
+
+    <section class="card" id="resultCard">
+      <h2>Classification Result</h2>
+      <div id="emptyState" class="empty">Paste an email and click <strong>Check Email</strong> to inspect spam probability and trigger indicators.</div>
+      <div id="resultBox" hidden>
+        <div class="verdict-row">
+          <span class="badge" id="verdictBadge">—</span>
+          <strong id="verdictPct">0%</strong>
+        </div>
+        <div class="meter"><div class="fill" id="meterFill"></div></div>
+        <p class="advice" id="adviceText"></p>
+        <h3>Detected Trigger Indicators</h3>
+        <div class="tags" id="triggerTags"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="wrap">
+    <div class="card">
+      <h2>Model Evaluation Metrics</h2>
+      <div class="kpi-row">
+        <div class="kpi"><span>Accuracy</span><strong>{{ (metrics.accuracy * 100) | round(2) }}%</strong></div>
+        <div class="kpi"><span>F1 Score</span><strong>{{ (metrics.f1_score * 100) | round(2) }}%</strong></div>
+        <div class="kpi"><span>ROC-AUC</span><strong>{{ (metrics.roc_auc * 100) | round(2) }}%</strong></div>
+        <div class="kpi"><span>Dataset Size</span><strong>{{ metrics.total_samples }}</strong></div>
+      </div>
+      <div class="plots">
+        <img src="/plots/confusion_matrix.png" alt="Confusion Matrix" />
+        <img src="/plots/roc_curve.png" alt="ROC Curve" />
+      </div>
+    </div>
+  </section>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

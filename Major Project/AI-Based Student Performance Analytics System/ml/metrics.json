@@ -1,0 +1,22 @@
+{
+  "best_regressor": "Gradient Boosting",
+  "best_r2": 0.8258,
+  "best_mae": 2.81,
+  "risk_accuracy": 0.9735,
+  "risk_macro_f1": 0.4933,
+  "benchmark": {
+    "Ridge Regression": {
+      "r2": 0.8196,
+      "mae": 2.87
+    },
+    "Random Forest": {
+      "r2": 0.7686,
+      "mae": 3.18
+    },
+    "Gradient Boosting": {
+      "r2": 0.8258,
+      "mae": 2.81
+    }
+  },
+  "samples": 1200
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>PulseSocial NLP — Social Media Sentiment Analysis</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">PS</div><div><h1>PulseSocial NLP</h1><p>Social Media Batch Sentiment, Hashtag & Keyword Analytics Platform</p></div></div><div class="acts"><button class="btn-ghost" id="demoBtn">Load Sample Feed</button><a class="btn-ghost" href="/api/export">Export CSV</a></div></header>
+  <main class="grid">
+    <section class="card">
+      <h2>Batch Social Feed Input (1 post per line)</h2>
+      <textarea id="feed" rows="8" placeholder="Paste tweets, comments, or reviews (one per line)..."></textarea>
+      <button class="btn-primary" id="runBtn">Analyze Social Feed</button>
+    </section>
+    <section class="card">
+      <h2>Brand Health Summary</h2>
+      <div class="kpis">
+        <div class="kpi"><span>Positive</span><strong id="kPos" style="color:#34d399">0</strong></div>
+        <div class="kpi"><span>Neutral</span><strong id="kNeu">0</strong></div>
+        <div class="kpi"><span>Negative</span><strong id="kNeg" style="color:#fb7185">0</strong></div>
+        <div class="kpi"><span>Net Index</span><strong id="kNet">0</strong></div>
+      </div>
+      <h4>Top Hashtags & Keywords</h4>
+      <div id="tags" class="tags"></div>
+      <div id="kws" class="tags"></div>
+    </section>
+  </main>
+  <section class="wrap">
+    <div class="card"><h2>Analyzed Posts</h2><table><thead><tr><th>Post</th><th>Sentiment</th><th>Conf</th></tr></thead><tbody id="pBody"></tbody></table></div>
+    <div class="card"><h2>Model Benchmark</h2><img class="plot" src="/plots/benchmark.png" alt="Benchmark"/></div>
+  </section>
+  <script>
+    demoBtn.onclick = () => {
+      feed.value = [
+        "Just tried the new @NovaPay launch and wow it is incredible! #love #fintech",
+        "Shoutout to @NovaPay support for solving my issue in 5 minutes! Best service ever!",
+        "Watching the @NovaPay keynote livestream right now. Curious to see the specs.",
+        "App keeps crashing after the latest @NovaPay update! So frustrating #bug #fail",
+        "Disappointed with @NovaPay price hike and zero meaningful features. #notworthit",
+      ].join("\n");
+    };
+    runBtn.onclick = async () => {
+      const r = await fetch("/api/analyze-batch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ posts: feed.value }) });
+      const d = await r.json(); if (!r.ok) return;
+      kPos.textContent = d.counts.Positive; kNeu.textContent = d.counts.Neutral; kNeg.textContent = d.counts.Negative; kNet.textContent = `${d.net_sentiment_index}`;
+      tags.innerHTML = d.top_hashtags.map(x => `<span class="tag">${x[0]} (${x[1]})</span>`).join("");
+      kws.innerHTML = d.top_keywords.map(x => `<span class="tag kw">${x[0]} (${x[1]})</span>`).join("");
+      pBody.innerHTML = d.results.map(x => `<tr><td>${x.text}</td><td><span class="badge ${x.sentiment}">${x.sentiment}</span></td><td>${x.confidence}%</td></tr>`).join("");
+    };
+  </script>
+</body></html>

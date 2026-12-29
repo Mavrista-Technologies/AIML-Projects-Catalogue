@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>TalentRank Pro — AI Recruitment Platform</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">TR</div><div><h1>TalentRank Pro</h1><p>AI-Powered Recruitment & Multi-Candidate Resume Ranking Platform</p></div></div><div class="actions"><button class="btn-ghost" id="demoBtn">Load 4 Demo Candidates</button><a class="btn-ghost" href="/api/export">Export CSV</a></div></header>
+  <main class="grid">
+    <section class="card">
+      <h2>1. Job Requirement</h2>
+      <input id="jTitle" placeholder="Job Title" value="Senior ML Engineer"/>
+      <textarea id="jd" rows="5" placeholder="Paste full Job Description..."></textarea>
+      <h2 style="margin-top:16px;">2. Add Candidates</h2>
+      <div id="candList"></div>
+      <div class="row-btns"><button class="btn-ghost" id="addCand">+ Add Candidate</button><button class="btn-primary" id="rankBtn">Rank Candidates</button></div>
+      <p class="err" id="err" hidden></p>
+    </section>
+    <section class="card">
+      <h2>Ranked Shortlist</h2>
+      <div id="reqSkills" class="tags"></div>
+      <div id="rankOut"><p class="muted">Click <strong>Load 4 Demo Candidates</strong> and <strong>Rank Candidates</strong>.</p></div>
+    </section>
+  </main>
+  <section class="wrap"><div class="card"><h2>Saved Shortlist History (SQLite)</h2><table><thead><tr><th>Role</th><th>Candidate</th><th>Score</th><th>Status</th><th>Exp</th><th>Date</th></tr></thead><tbody id="hBody"></tbody></table></div></section>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

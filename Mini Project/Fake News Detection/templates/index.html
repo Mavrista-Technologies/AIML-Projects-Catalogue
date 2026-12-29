@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>VeriNews Lite — Fake News Detection</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">VN</div><div><h1>VeriNews Lite</h1><p>Fake News Detection (TF-IDF + Logistic Regression)</p></div></div><div class="pill">Accuracy: <strong>{{ (metrics.accuracy*100)|round(1) }}%</strong></div></header>
+  <main class="grid">
+    <section class="card">
+      <h2>Paste News Headline or Article</h2>
+      <div class="chips"><button class="chip" id="sFake">Fake Example</button><button class="chip" id="sReal">Real Example</button></div>
+      <textarea id="newsText" rows="7" placeholder="Paste news headline or paragraph..."></textarea>
+      <button class="btn-primary" id="checkBtn">Verify Article</button>
+      <p id="err" class="err" hidden></p>
+    </section>
+    <section class="card">
+      <h2>Prediction Result</h2>
+      <div id="empty" class="muted">Paste text and click <strong>Verify Article</strong>.</div>
+      <div id="res" hidden>
+        <div class="row"><span id="badge" class="badge">—</span><strong id="pct">0%</strong></div>
+        <div class="bar"><div id="fill" class="fill"></div></div>
+        <h4>Sensationalism / Style Cues</h4>
+        <div id="cues" class="tags"></div>
+      </div>
+    </section>
+  </main>
+  <section class="wrap"><div class="card"><h2>Model Evaluation</h2><div class="plots"><img src="/plots/confusion_matrix.png" alt="CM"/><img src="/plots/roc_curve.png" alt="ROC"/></div></div></section>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

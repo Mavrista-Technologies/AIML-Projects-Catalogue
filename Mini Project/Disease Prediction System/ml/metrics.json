@@ -1,0 +1,25 @@
+{
+  "model_name": "Random Forest Classifier",
+  "accuracy": 0.9211,
+  "macro_f1": 0.9213,
+  "weighted_f1": 0.9212,
+  "num_samples": 1440,
+  "train_samples": 1123,
+  "test_samples": 317,
+  "num_symptoms": 24,
+  "num_diseases": 12,
+  "classes": [
+    "Allergic Dermatitis",
+    "Asthma Exacerbation",
+    "COVID-19",
+    "Common Cold",
+    "Dengue Fever",
+    "Gastroenteritis",
+    "Hypertension",
+    "Influenza (Flu)",
+    "Malaria",
+    "Migraine",
+    "Type 2 Diabetes",
+    "Typhoid"
+  ]
+}

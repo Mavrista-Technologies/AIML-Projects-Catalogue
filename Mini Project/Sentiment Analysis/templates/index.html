@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>PulseText Lite — Sentiment Analysis</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/></head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">PT</div><div><h1>PulseText Lite</h1><p>3-Class Sentiment Analysis (Positive / Neutral / Negative)</p></div></div><div class="pill">Macro F1: <strong>{{ (metrics.macro_f1*100)|round(1) }}%</strong></div></header>
+  <main class="grid">
+    <section class="card">
+      <h2>Enter Review or Feedback</h2>
+      <div class="chips"><button class="chip" id="pPos">Positive</button><button class="chip" id="pNeu">Neutral</button><button class="chip" id="pNeg">Negative</button></div>
+      <textarea id="txt" rows="6" placeholder="Type or paste a product review, comment, or feedback..."></textarea>
+      <button class="btn-primary" id="goBtn">Analyze Sentiment</button>
+    </section>
+    <section class="card">
+      <h2>Sentiment Breakdown</h2>
+      <div id="empty" class="muted">Enter text and click <strong>Analyze Sentiment</strong>.</div>
+      <div id="out" hidden><div class="vrow"><span id="badge" class="badge">—</span><strong id="pct">0%</strong></div><div id="bars"></div></div>
+    </section>
+  </main>
+  <section class="wrap"><div class="card"><h2>Confusion Matrix</h2><img class="cm" src="/plots/confusion_matrix.png" alt="Confusion Matrix"/></div></section>
+  <script>
+    pPos.onclick = () => txt.value = "Absolutely love this product! Fantastic quality and fast delivery!";
+    pNeu.onclick = () => txt.value = "The package arrived on time and works as described in the manual.";
+    pNeg.onclick = () => txt.value = "Terrible quality! Stopped working after two days. Complete waste of money.";
+    goBtn.onclick = async () => {
+      const r = await fetch("/api/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt.value }) });
+      const d = await r.json(); if (!r.ok) return;
+      empty.hidden = true; out.hidden = false;
+      badge.textContent = d.sentiment; badge.className = `badge ${d.sentiment}`; pct.textContent = `${d.confidence}%`;
+      bars.innerHTML = d.distribution.map(x => `<div class="brow"><span>${x.label}</span><div class="bg"><div class="fg ${x.label}" style="width:${x.probability}%"></div></div><strong>${x.probability}%</strong></div>`).join("");
+    };
+  </script>
+</body></html>

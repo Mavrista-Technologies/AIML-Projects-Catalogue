@@ -1,0 +1,25 @@
+{
+  "best_model": "Logistic Regression",
+  "best_accuracy": 1.0,
+  "best_macro_f1": 1.0,
+  "benchmark": {
+    "Logistic Regression": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "Calibrated Linear SVM": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "Passive Aggressive": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  },
+  "classes": [
+    "Credible",
+    "Clickbait/Biased",
+    "Misinformation"
+  ],
+  "samples": 1080
+}
